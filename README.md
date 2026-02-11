@@ -1,73 +1,84 @@
-# React + TypeScript + Vite
+# MyPlayground — AI Playground
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web-based AI Playground interface for interacting with LLMs, managing tools, and experimenting with prompts — inspired by platforms like OpenAI Playground and Kimi Playground.
 
-Currently, two official plugins are available:
+![AI Playground Screenshot](docs/screenshot.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Chat Interface** — Conversational UI with streaming responses, tool call visualization, and token usage tracking
+- **Model Configuration** — Adjustable temperature, top-p, streaming toggle, and model selection
+- **System & Context Prompts** — Add system, user, and assistant messages to shape model behavior
+- **Tool Management** — Built-in tools, custom JavaScript/Python functions, and toggle controls
+- **MCP Integration** — Connect to Model Context Protocol servers for extended tool capabilities
+- **Showcase Templates** — Pre-built prompt templates organized by category (development, AI tools)
+- **API Key Management** — Configure and persist API credentials securely in the browser
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+| Layer        | Technology                                  |
+| ------------ | ------------------------------------------- |
+| Framework    | React 19 + TypeScript 5.9                   |
+| Build        | Vite 7                                      |
+| Styling      | Tailwind CSS 3 + tailwindcss-animate        |
+| UI Library   | shadcn/ui (Radix primitives + CVA)          |
+| Forms        | React Hook Form + Zod validation            |
+| Charts       | Recharts                                    |
+| Toasts       | Sonner                                      |
+| Drawer       | Vaul                                        |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/
+│   ├── ui/              # shadcn/ui primitives (50+ components)
+│   ├── AddToolsModal    # Custom function & tool management
+│   ├── ChatArea         # Main chat interface
+│   ├── Header           # Top bar with API key controls
+│   ├── MCPSection       # MCP server connections
+│   ├── ModelSection     # Model & parameter configuration
+│   ├── NotificationBanner
+│   ├── PromptSection    # System/context prompt editor
+│   ├── ShowcaseModal    # Template gallery
+│   └── ToolsSection     # Tool toggles
+├── hooks/
+│   ├── useChat          # Chat state, messaging, streaming
+│   ├── useSettings      # Model config, API keys, templates
+│   ├── useTools         # Tool registry & custom functions
+│   └── use-mobile       # Responsive breakpoint detection
+├── types/               # TypeScript interfaces
+├── lib/utils            # Utility functions (cn, etc.)
+├── App.tsx              # Root layout & state orchestration
+└── main.tsx             # Entry point
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Node.js** >= 18
+- **npm** >= 9 (or pnpm/yarn)
+
+### Install & Run
+
+```bash
+# Install dependencies
+npm install
+
+# Start dev server (http://localhost:5173)
+npm run dev
+
+# Type-check + build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Lint
+npm run lint
 ```
+
+## License
+
+Private project — not licensed for redistribution.
